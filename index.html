@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signature Verification</title>
+  <script src="/static/script.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-2xl">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-bold text-gray-800">Signature Verification</h1>
+      <div>
+        <span id="welcomeText" class="mr-4">
+          {% if session.username %}{{ session.username }} ({{ session.role }}){% endif %}
+        </span>
+        {% if session.role == 'user' %}
+          <button onclick="window.location.href='/user_dashboard'" class="px-3 py-1 bg-gray-200 rounded">Dashboard</button>
+        {% elif session.role == 'admin' %}
+          <button onclick="window.location.href='/admin_dashboard'" class="px-3 py-1 bg-gray-200 rounded">Admin</button>
+        {% endif %}
+        <button id="logoutBtn" class="ml-2 px-3 py-1 bg-red-500 text-white rounded">Logout</button>
+      </div>
+    </div>
+
+    <!-- Upload Form -->
+    <div class="space-y-4">
+      <div>
+        <label for="original" class="block font-medium text-gray-700">Original Signature</label>
+        <input type="file" id="original" class="mt-2 block w-full border rounded p-2" accept="image/*">
+        <img id="preview-original" class="hidden mt-2 max-h-40 rounded border" />
+      </div>
+
+      <div>
+        <label for="test" class="block font-medium text-gray-700">Test Signature</label>
+        <input type="file" id="test" class="mt-2 block w-full border rounded p-2" accept="image/*">
+        <img id="preview-test" class="hidden mt-2 max-h-40 rounded border" />
+      </div>
+
+      <button id="verifyBtn"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg shadow">
+        Verify
+      </button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="spinner" class="hidden flex justify-center mt-6">
+      <svg class="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+        viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor"
+          d="M4 12a 8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>
+      </svg>
+    </div>
+
+    <!-- Results -->
+    <div class="result hidden mt-6 text-center">
+      <p id="resultText" class="text-lg font-semibold"></p>
+      <div class="w-full bg-gray-200 rounded-full h-4 mt-4">
+        <div id="progress" class="bg-green-500 h-4 rounded-full transition-all duration-500" style="width:0%"></div>
+      </div>
+      <p id="confidenceText" class="mt-2 text-gray-600"></p>
+    </div>
+  </div>
+</body>
+</html>
